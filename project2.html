@@ -1,450 +1,314 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project 2 | Microplastic Filtration Challenge</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="project-styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Animated Background -->
-    <div class="bg-grid"></div>
-    <div class="gradient-orb orb-1"></div>
-    <div class="gradient-orb orb-2"></div>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Microplastic filtration · Shayan Siddiqui</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stories.css">
+<body class="detail" id="top"><header><a href="index.html#top" class="logo">Shayan Siddiqui</a><nav><a href="index.html#projects">Projects</a><a href="index.html#coursework">Coursework</a><a href="index.html#contact">Contact</a>
+<button class="theme" aria-label="Dark mode" title="Toggle light and dark"><span class="sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span><span class="moon"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></span></button></nav></header>
+<div class="opening"><a class="back" href="index.html#coursework">← All coursework</a>
+<h1>Microplastic filtration</h1><div class="label">Material selection · Porosity · Life cycle</div>
+<div class="lead"><div class="player"><button class="zoom"><img src="media/p2/p2_diagram.png" alt="Microplastic filtration design"></button></div><div><h2>Could coconut husk filter wastewater?</h2><p>Our team compared coir, ramie and a synthetic fibre for a wastewater filter. A promising fibre also had to stay stiff when wet and leave space for water to pass.</p><p>As team manager, I helped define measurable objectives and researched regulatory and sustainability constraints. We recommended coir using a weighted comparison. This was a design study, not a measured removal rate.</p></div></div></div>
+<div class="paper"><aside><a href="#part-1">The brief</a><a href="#part-2">Reflection</a><a href="#part-3">Design process</a><a href="#part-4">Skills</a></aside><div class="chapters-list"><div class="chapter" id="part-1"><h2>The brief</h2>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Shayan<span class="logo-bracket">/&gt;</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
-                <li><a href="index.html#coursework" class="nav-link active">Course Work</a></li>
-                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <a href="index.html#coursework" class="back-link animate-on-scroll">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7"/>
-                </svg>
-                <span>Back to Course Work</span>
-            </a>
-            
-            <div class="project-hero-content">
-                <div class="project-meta animate-on-scroll">
-                    <span class="project-tag">ENGINEER 1P13 • Design Project 2</span>
-                    <span class="project-date">Winter 2026</span>
-                </div>
-                <h1 class="project-hero-title animate-on-scroll">
-                    Microplastic<br>
-                    <span class="gradient-text">Filtration Challenge</span>
-                </h1>
-                <p class="project-hero-description animate-on-scroll">
-                    Scenario 2: wastewater filtration for microplastic and microbead removal. Our team focused on
-                    sustainable material selection and porosity-driven filter design for a treatment context in Hamilton.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tabs Navigation -->
-    <section class="project-tabs-section">
-        <div class="container">
-            <div class="tabs-wrapper">
-                <button class="tab-btn active" data-tab="narrative">
-                    <span class="tab-icon">📖</span>
-                    Project Narrative
-                </button>
-                <button class="tab-btn" data-tab="reflection">
-                    <span class="tab-icon">💭</span>
-                    Reflection
-                </button>
-                <button class="tab-btn" data-tab="process">
-                    <span class="tab-icon">⚙️</span>
-                    Design Process
-                </button>
-                <button class="tab-btn" data-tab="skills">
-                    <span class="tab-icon">🛠️</span>
-                    Skills Developed
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tab Contents -->
-    <main class="project-main">
-        <div class="container">
-
-            <!-- ==================== NARRATIVE TAB ==================== -->
-            <div id="narrative" class="tab-content active">
-                <div class="content-section">
-                    <h2 class="content-title">Project Narrative</h2>
-                    <p class="section-subtitle">Scenario 2 - Cleaning With Coconuts (Thurs-18)</p>
-
-                    <div class="highlight-card" style="margin-bottom: 2rem;">
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; align-items: stretch;">
-                            <a href="media/p2/p2-admin-report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;">
-                                <span>Open Admin Report</span>
-                            </a>
-                            <a href="media/p2/p2-admin-report.pdf" download class="btn btn-secondary" style="justify-content:center;">
-                                <span>Download Admin Report</span>
-                            </a>
-                            <a href="media/p2/p2-final-presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;">
-                                <span>Open Final Presentation</span>
-                            </a>
-                            <a href="media/p2/p2-final-presentation.pdf" download class="btn btn-secondary" style="justify-content:center;">
-                                <span>Download Presentation</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="content-grid">
-                        <div class="content-text">
-                            <p class="lead-text">
+<p class="section-subtitle">Scenario 2 - Cleaning With Coconuts (Thurs-18)</p>
+<div class="highlight-card">
+<div>
+<a class="btn btn-primary" href="media/p2/p2-admin-report.pdf" rel="noopener noreferrer" target="_blank">
+<span>Open Admin Report</span>
+</a>
+<a class="btn btn-secondary" download="" href="media/p2/p2-admin-report.pdf">
+<span>Download Admin Report</span>
+</a>
+<a class="btn btn-primary" href="media/p2/p2-final-presentation.pdf" rel="noopener noreferrer" target="_blank">
+<span>Open Final Presentation</span>
+</a>
+<a class="btn btn-secondary" download="" href="media/p2/p2-final-presentation.pdf">
+<span>Download Presentation</span>
+</a>
+</div>
+</div>
+<div class="content-grid">
+<div class="content-text">
+<p class="lead-text">
                                 For Project 2, our team worked on a filtration concept to remove
                                 <strong>microplastics and microbeads</strong> (about 10-20 um radius)
                                 in a wastewater treatment scenario.
                             </p>
-                            <p>
+<p>
                                 The challenge was balancing performance with sustainability:
                                 filtration effectiveness, durability in wet conditions, practical cost, and responsible end-of-life handling.
                             </p>
-                            <p style="margin-bottom: 0;">
+<p>
                                 After comparing materials, running porosity calculations, and using a decision matrix, we selected
                                 <strong>coir fiber</strong> as the best overall fit for our design goals.
                             </p>
-                        </div>
-                        <div class="highlight-card">
-                            <div class="highlight-icon">🎯</div>
-                            <h4>Project Objective</h4>
-                            <p style="margin-bottom: 0;">
+</div>
+<div class="highlight-card">
+
+<h4>Project Objective</h4>
+<p>
                                 Build a realistic, sustainability-aware filtration concept that reduces microplastic release
                                 from wastewater while still meeting engineering constraints.
                             </p>
-                        </div>
-                    </div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Results at a Glance</h3>
+<div class="features-grid">
+<div class="feature-card">
 
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Results at a Glance</h3>
-                        <div class="features-grid">
-                            <div class="feature-card">
-                                <div class="feature-icon">🧷</div>
-                                <h3>Target Particle Range</h3>
-                                <p>
+<h3>Target Particle Range</h3>
+<p>
                                     We designed around microplastic/microbead capture in the approximate
                                     <strong>10-20 um radius</strong> range for Scenario 2.
                                 </p>
-                            </div>
-                            <div class="feature-card">
-                                <div class="feature-icon">✅</div>
-                                <h3>Selected Material</h3>
-                                <p>
-                                    <strong>Coir fiber</strong> was selected after MPI screening and decision-matrix evaluation,
+</div>
+<div class="feature-card">
+
+<h3>Selected Material</h3>
+<p>
+<strong>Coir fiber</strong> was selected after MPI screening and decision-matrix evaluation,
                                     with strong balance across performance, cost, and sustainability.
                                 </p>
-                            </div>
-                            <div class="feature-card">
-                                <div class="feature-icon">📉</div>
-                                <h3>Eco Audit Insight</h3>
-                                <p>
+</div>
+<div class="feature-card">
+
+<h3>Eco Audit Insight</h3>
+<p>
                                     Transportation energy showed up as a major lifecycle factor, which reminded us that
                                     sustainability decisions go beyond just the material itself.
                                 </p>
-                            </div>
-                        </div>
-                    </div>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Project Visuals</h3>
+<div class="gallery-grid">
+<div class="gallery-item">
+<button aria-label="Enlarge Project 2 filtration diagram" class="zoom" type="button"><img alt="Project 2 filtration diagram" loading="lazy" src="media/p2/p2_diagram.png"/></button>
+<div>
+<p>Filter parts and porosity concept diagram</p>
+</div>
+</div>
+<div class="gallery-item">
+<button aria-label="Enlarge Project 2 Ashby chart" class="zoom" type="button"><img alt="Project 2 Ashby chart" loading="lazy" src="media/p2/p2_ashby.png"/></button>
+<div>
+<p>Ashby chart used to justify candidate material performance</p>
+</div>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">What We Delivered</h3>
+<div class="features-grid">
+<div class="feature-card">
 
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Project Visuals</h3>
-                        <div class="gallery-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
-                            <div class="gallery-item" style="background: var(--bg-card); border:1px solid rgba(255,255,255,0.08); border-radius:12px; overflow:hidden;">
-                                <img src="media/p2/p2_diagram.png" alt="Project 2 filtration diagram" style="width:100%; height:260px; object-fit:contain; background: var(--bg-secondary); padding: 0.75rem;">
-                                <div style="padding:0.9rem;">
-                                    <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Filter parts and porosity concept diagram</p>
-                                </div>
-                            </div>
-                            <div class="gallery-item" style="background: var(--bg-card); border:1px solid rgba(255,255,255,0.08); border-radius:12px; overflow:hidden;">
-                                <img src="media/p2/p2_ashby.png" alt="Project 2 Ashby chart" style="width:100%; height:260px; object-fit:contain; background: var(--bg-secondary); padding: 0.75rem;">
-                                <div style="padding:0.9rem;">
-                                    <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Ashby chart used to justify candidate material performance</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">What We Delivered</h3>
-                        <div class="features-grid">
-                            <div class="feature-card">
-                                <div class="feature-icon">📐</div>
-                                <h3>Filter Material Selection</h3>
-                                <p>
+<h3>Filter Material Selection</h3>
+<p>
                                     Compared candidate fibers (including Ramie, Coir, UHMWPE) and selected coir fiber through weighted decision criteria.
                                 </p>
-                            </div>
-                            <div class="feature-card">
-                                <div class="feature-icon">🧪</div>
-                                <h3>Porosity and Performance Checks</h3>
-                                <p>
+</div>
+<div class="feature-card">
+
+<h3>Porosity and Performance Checks</h3>
+<p>
                                     Calculated porosity conditions and validated stiffness relevance with Ashby-style reasoning after porosity adjustments.
                                 </p>
-                            </div>
-                            <div class="feature-card">
-                                <div class="feature-icon">🌱</div>
-                                <h3>Eco Audit and Lifecycle Thinking</h3>
-                                <p>
+</div>
+<div class="feature-card">
+
+<h3>Eco Audit and Lifecycle Thinking</h3>
+<p>
                                     Evaluated extraction, transport, and end-of-life impacts to support environmentally responsible engineering choices.
                                 </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">My Contributions (Manager Role - Shayan Siddiqui)</h3>
-                        <p class="section-subtitle" style="margin-bottom: 1rem;">
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">My Contributions (Manager Role - Shayan Siddiqui)</h3>
+<p class="section-subtitle">
                             This was a team project; for Project 2 my role was Manager, and the points below highlight my contributions in that role.
                         </p>
-                        <ul class="contribution-list">
-                            <li><strong>Scenario and objective framing:</strong> I helped structure our project goals for microplastic filtration and keep them measurable.</li>
-                            <li><strong>Regulations and sustainability alignment:</strong> I contributed research on regulation context and sustainability constraints that shaped our decisions.</li>
-                            <li><strong>Material-selection support:</strong> I took part in decision-matrix comparisons and porosity-based reasoning that supported the final coir choice.</li>
-                            <li><strong>Team administration and milestone delivery:</strong> I helped keep weekly workflow organized and made sure milestone documentation stayed on track.</li>
-                            <li><strong>Technical communication:</strong> I helped convert technical analysis into clear language for the final report and presentation.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+<ul class="contribution-list">
+<li><strong>Scenario and objective framing:</strong> I helped structure our project goals for microplastic filtration and keep them measurable.</li>
+<li><strong>Regulations and sustainability alignment:</strong> I contributed research on regulation context and sustainability constraints that shaped our decisions.</li>
+<li><strong>Material-selection support:</strong> I took part in decision-matrix comparisons and porosity-based reasoning that supported the final coir choice.</li>
+<li><strong>Team administration and milestone delivery:</strong> I helped keep weekly workflow organized and made sure milestone documentation stayed on track.</li>
+<li><strong>Technical communication:</strong> I helped convert technical analysis into clear language for the final report and presentation.</li>
+</ul>
+</div>
+</div><div class="chapter" id="part-2"><h2>Reflection</h2>
 
-            <!-- ==================== REFLECTION TAB ==================== -->
-            <div id="reflection" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Project 2 Reflection</h2>
-                    <p class="section-subtitle">What? So What? Now What?</p>
-
-                    <div class="reflection-content">
-                        <blockquote class="reflection-quote">
+<p class="section-subtitle">What? So What? Now What?</p>
+<div class="reflection-content">
+<blockquote class="reflection-quote">
                             "Project 2 changed how our team approached engineering trade-offs by forcing us to balance
                             performance, sustainability, and regulation at the same time."
                         </blockquote>
-
-                        <div class="reflection-block">
-                            <h3>🔎 What?</h3>
-                            <p>
+<div class="reflection-block">
+<h3> What?</h3>
+<p>
                                 The biggest moment for our team in Project 2 was when we narrowed down fiber options and realized each top option looked "best"
                                 depending on which metric we prioritized. We originally expected one material to dominate across every category, but our data
                                 showed real trade-offs between stiffness, density, sustainability indicators, and practical constraints. During decision-matrix
                                 and porosity discussions, we had to balance technical performance with environmental and regulatory context, not just maximize
                                 one value. That forced us to justify a balanced selection instead of chasing a single-metric winner.
                             </p>
-                        </div>
-
-                        <div class="reflection-block">
-                            <h3>🧠 So What?</h3>
-                            <p>
+</div>
+<div class="reflection-block">
+<h3> So What?</h3>
+<p>
                                 This mattered because it changed our team mindset from "pick the strongest material" to "pick the most appropriate material for the whole system."
                                 We learned that sustainability-heavy engineering decisions are rarely black and white; they depend on transparent trade-offs, assumptions,
                                 and context. It also improved how we explain design choices. Instead of just saying a choice is good, we focused on showing why it is
                                 defensible against objectives, constraints, and lifecycle impacts.
                             </p>
-                        </div>
-
-                        <div class="reflection-block">
-                            <h3>🚀 Now What?</h3>
-                            <p>
+</div>
+<div class="reflection-block">
+<h3> Now What?</h3>
+<p>
                                 In future projects, I want to set objective weighting and decision criteria earlier so team trade-offs are visible from day one.
                                 I also plan to document assumptions and sensitivity checks more clearly, especially for sustainability and lifecycle inputs.
                                 My goal is to keep recommendations technically strong while making the reasoning easy for teams and stakeholders to audit and trust.
                             </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+</div>
+</div>
+</div><div class="chapter" id="part-3"><h2>Design process</h2>
 
-            <!-- ==================== PROCESS TAB ==================== -->
-            <div id="process" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Design Process</h2>
-                    <p class="section-subtitle">Milestone-by-milestone progression from research to selection</p>
+<p class="section-subtitle">Milestone-by-milestone progression from research to selection</p>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-marker">1</div>
+<div class="timeline-content">
+<span class="timeline-date">Week 3</span>
+<h3>Research and Objective Tree</h3>
+<p>Defined the scenario scope, reviewed filtration methods, and built our initial objective tree.</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">2</div>
+<div class="timeline-content">
+<span class="timeline-date">Week 4</span>
+<h3>Metrics and Regulations</h3>
+<p>Set measurable objectives and aligned design constraints with Canadian regulations and compliance expectations.</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">3</div>
+<div class="timeline-content">
+<span class="timeline-date">Week 5</span>
+<h3>Material Screening</h3>
+<p>Used Granta comparisons and MPI reasoning to rank candidate materials for filtration performance and durability.</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">4</div>
+<div class="timeline-content">
+<span class="timeline-date">Week 6</span>
+<h3>Decision Matrix and Porosity</h3>
+<p>Narrowed to finalists, ran decision-matrix evaluation, and checked porosity-adjusted property suitability.</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">5</div>
+<div class="timeline-content">
+<span class="timeline-date">Week 7</span>
+<h3>Eco Audit and Lifecycle Analysis</h3>
+<p>Assessed extraction, transportation, and end-of-life impacts to support sustainability-driven recommendations.</p>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Key Design Decisions</h3>
+<div class="accordion">
+<details class="accordion-item active">
+<summary class="accordion-header">
+<span>Why Coir Fiber Was Selected</span>
 
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker">1</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Week 3</span>
-                                <h3>Research and Objective Tree</h3>
-                                <p>Defined the scenario scope, reviewed filtration methods, and built our initial objective tree.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">2</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Week 4</span>
-                                <h3>Metrics and Regulations</h3>
-                                <p>Set measurable objectives and aligned design constraints with Canadian regulations and compliance expectations.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">3</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Week 5</span>
-                                <h3>Material Screening</h3>
-                                <p>Used Granta comparisons and MPI reasoning to rank candidate materials for filtration performance and durability.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">4</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Week 6</span>
-                                <h3>Decision Matrix and Porosity</h3>
-                                <p>Narrowed to finalists, ran decision-matrix evaluation, and checked porosity-adjusted property suitability.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">5</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Week 7</span>
-                                <h3>Eco Audit and Lifecycle Analysis</h3>
-                                <p>Assessed extraction, transportation, and end-of-life impacts to support sustainability-driven recommendations.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Key Design Decisions</h3>
-                        <div class="accordion">
-                            <div class="accordion-item active">
-                                <button class="accordion-header">
-                                    <span>Why Coir Fiber Was Selected</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <p>
+</summary>
+<div class="accordion-content">
+<p>
                                         Coir gave us the best overall balance of wet-environment durability, practical cost,
                                         sustainability, and suitable porosity-related behavior for our filtration target.
                                     </p>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <button class="accordion-header">
-                                    <span>Regulations and Compliance Impact</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <p>
+</div>
+</details>
+<details class="accordion-item">
+<summary class="accordion-header">
+<span>Regulations and Compliance Impact</span>
+
+</summary>
+<div class="accordion-content">
+<p>
                                         Our design decisions were informed by CEPA microbead regulation context and single-use plastic restrictions,
                                         with a clear focus on avoiding secondary pollution and maintaining measurable removal performance.
                                     </p>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <button class="accordion-header">
-                                    <span>Eco Audit Summary</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <p>
+</div>
+</details>
+<details class="accordion-item">
+<summary class="accordion-header">
+<span>Eco Audit Summary</span>
+
+</summary>
+<div class="accordion-content">
+<p>
                                         Transportation dominated lifecycle energy in several scenarios, while extraction energy and end-of-life potential
                                         changed depending on material pathway. This reinforced that logistics matter just as much as material properties.
                                     </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+</div>
+</details>
+</div>
+</div>
+</div><div class="chapter" id="part-4"><h2>Skills</h2>
 
-            <!-- ==================== SKILLS TAB ==================== -->
-            <div id="skills" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Skills Developed</h2>
-                    <p class="section-subtitle">Technical and professional growth from Project 2</p>
+<p class="section-subtitle">Technical and professional growth from Project 2</p>
+<div class="skills-category">
+<h3 class="skills-heading">Technical Skills</h3>
+<div class="skills-list">
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Material Selection and Performance Index Analysis</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-                    <div class="skills-category">
-                        <h3 class="skills-heading"><span class="skills-icon">🛠️</span>Technical Skills</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Material Selection and Performance Index Analysis</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 86%;"></div></div>
-                                <p class="skill-desc">Applied property comparisons and ranking logic to justify fiber selection decisions.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Porosity and Design Calculations</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 84%;"></div></div>
-                                <p class="skill-desc">Used contaminant size and pore assumptions to evaluate filtration feasibility and stiffness implications.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Sustainability and Eco Audit Reasoning</span>
-                                    <span class="skill-level improved">Improved</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 82%;"></div></div>
-                                <p class="skill-desc">Connected lifecycle considerations to engineering trade-offs in material and process planning.</p>
-                            </div>
-                        </div>
-                    </div>
+<p class="skill-desc">Applied property comparisons and ranking logic to justify fiber selection decisions.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Porosity and Design Calculations</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-                    <div class="skills-category" style="margin-bottom: 0;">
-                        <h3 class="skills-heading"><span class="skills-icon">🤝</span>Professional Skills</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Team Coordination Through Milestones</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
-                                <p class="skill-desc">Worked through weekly agendas/action items to keep research, calculations, and documentation aligned.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Technical Communication</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 87%;"></div></div>
-                                <p class="skill-desc">Converted engineering analysis into presentation/report format with concise rationale and evidence.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<p class="skill-desc">Used contaminant size and pore assumptions to evaluate filtration feasibility and stiffness implications.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Sustainability and Eco Audit Reasoning</span>
+<span class="skill-level improved">Improved</span>
+</div>
 
-        </div>
-    </main>
+<p class="skill-desc">Connected lifecycle considerations to engineering trade-offs in material and process planning.</p>
+</div>
+</div>
+</div>
+<div class="skills-category">
+<h3 class="skills-heading">Professional Skills</h3>
+<div class="skills-list">
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Team Coordination Through Milestones</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-text">
-                    Designed & Built by <span class="highlight">Shayan Siddiqui</span>
-                </p>
-                <p class="footer-subtext">© 2026 • McMaster University</p>
-            </div>
-        </div>
-    </footer>
+<p class="skill-desc">Worked through weekly agendas/action items to keep research, calculations, and documentation aligned.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Technical Communication</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-    <script src="script.js"></script>
-</body>
-</html>
-
+<p class="skill-desc">Converted engineering analysis into presentation/report format with concise rationale and evidence.</p>
+</div>
+</div>
+</div>
+</div></div></div>
+<a href="project1.html" class="nextcase"><span>Next project</span>Automated warehouse system ↗</a><footer><a href="#top" class="logo">Shayan Siddiqui</a><a href="#top">Back to top ↑</a></footer>
+<dialog><button class="close">Close ×</button><img alt=""><div><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button></div></dialog>
+<script src="stories.js"></script></body></html>

@@ -1,496 +1,291 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="format-detection" content="telephone=no">
-    <title>A.L.T.R. - Adaptable Litter Taking Robot | Shayan Siddiqui</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="project-styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Animated Background -->
-    <div class="bg-grid"></div>
-    <div class="gradient-orb orb-1"></div>
-    <div class="gradient-orb orb-2"></div>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A.L.T.R. · Shayan Siddiqui</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stories.css">
+<body class="detail" id="top"><header><a href="index.html#top" class="logo">Shayan Siddiqui</a><nav><a href="index.html#projects">Projects</a><a href="index.html#coursework">Coursework</a><a href="index.html#contact">Contact</a>
+<button class="theme" aria-label="Dark mode" title="Toggle light and dark"><span class="sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span><span class="moon"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></span></button></nav></header>
+<div class="opening"><a class="back" href="index.html#projects">← All personal projects</a>
+<h1>A.L.T.R. <em>Adaptable Litter Taking Robot</em></h1><div class="label">Robotics · Arduino · 3D printing</div>
+<div class="lead"><div class="player"><video controls playsinline preload="none" poster="altr.jpg" src="media/altr/v2-video-1.mp4" aria-label="A.L.T.R. demo"></video></div><div><h2>A week to go. A claw that didn’t fit.</h2><p>We traded cardboard for a 3D-printed chassis and switched from a micro:bit to an Arduino. The drive worked, but our original claw no longer fit the body.</p><p>With a week left, we simplified the arm and printed a smaller claw. We took the redesign and our business pitch to Tech Under 20, where we won Best Tech Team in 2024.</p></div></div></div>
+<div class="paper"><aside><a href="#part-1">From cardboard to competition</a><a href="#part-2">Prototype gallery</a><a href="#part-3">The competition</a><a href="#part-4">Control code</a><a href="#part-5">Skills</a></aside><div class="chapters-list"><div class="chapter" id="part-1"><h2>From cardboard to competition</h2>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Shayan<span class="logo-bracket">/&gt;</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#projects" class="nav-link active">Projects</a></li>
-                <li><a href="index.html#coursework" class="nav-link">Course Work</a></li>
-                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <a href="index.html#projects" class="back-link animate-on-scroll">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7"/>
-                </svg>
-                <span>Back to Personal Projects</span>
-            </a>
-            
-            <div class="project-hero-content">
-                <div class="project-meta animate-on-scroll">
-                    <span class="project-tag" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.2)); border-color: rgba(168, 85, 247, 0.4);">Personal Project</span>
-                    <span class="project-date">2024 • Tech Under 20 Winner</span>
-                </div>
-                <h1 class="project-hero-title animate-on-scroll">
-                    A.L.T.R.<br>
-                    <span class="gradient-text">Adaptable Litter Taking Robot</span>
-                </h1>
-                <p class="project-hero-description animate-on-scroll">
-                    An autonomous robotic system designed to identify, collect, and transport litter in public spaces. 
-                    What started as a Grade 11 I-STEM engineering project evolved into an award-winning entry at the 
-                    Tech Under 20 entrepreneurship competition, winning Best Tech Team Award (2024).
-                </p>
-                <div class="project-hero-tech animate-on-scroll">
-                    <span>Arduino</span>
-                    <span>C/C++</span>
-                    <span>Robotics</span>
-                    <span>3D Printing</span>
-                    <span>Embedded Systems</span>
-                    <span>DC Motors</span>
-                    <span>Servo Motors</span>
-                </div>
-                <div class="project-hero-stats animate-on-scroll">
-                    <div class="hero-stat">
-                        <span class="hero-stat-number">3</span>
-                        <span class="hero-stat-label">Versions</span>
-                    </div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-number">🏆</span>
-                        <span class="hero-stat-label">Best Tech Team</span>
-                    </div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-number">2024</span>
-                        <span class="hero-stat-label">Tech Under 20</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="project-main">
-        <div class="container">
-            <!-- Project Journey -->
-            <section class="content-section" style="margin-bottom: 4rem;">
-                <h2 class="content-title">Project Journey</h2>
-                <p class="lead-text">
+<p class="lead-text">
                     A.L.T.R. began as a Grade 11 I-STEM engineering project focused on designing a practical solution 
                     to environmental litter collection. After completing the initial project in class, my teammate and 
                     I enjoyed working on it so much that we decided to continue developing the idea independently. 
                     This eventually led us to submit it to the Tech Under 20 (TU20) entrepreneurship competition.
                 </p>
 
-                <!-- Version 1 -->
-                <div style="margin-top: 3rem; padding: 2rem; background: var(--bg-card); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-                        <h3 style="font-size: 1.8rem; font-family: var(--font-display); color: var(--text-primary); margin: 0;">V1</h3>
-                        <span style="padding: 0.4rem 1rem; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 20px; font-size: 0.85rem; color: var(--accent-primary);">School Project</span>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+<div>
+<div>
+<h3>V1</h3>
+<span>School Project</span>
+</div>
+<p>
                         The initial version was built during our Grade 11 I-STEM engineering class. This prototype featured 
                         a cardboard chassis with a 3D-printed claw mechanism. The control system was based on a micro:bit 
                         microcontroller, with DC motors powering the wheels and servo motors controlling the claw's movement. 
                         This version demonstrated the core concept and validated our approach to autonomous litter collection.
                     </p>
-                    <div class="project-tech" style="margin-top: 1.5rem;">
-                        <span>micro:bit</span>
-                        <span>DC Motors</span>
-                        <span>Servo Motors</span>
-                        <span>3D Printed Claw</span>
-                        <span>Cardboard Chassis</span>
-                    </div>
-                </div>
+<div class="project-tech">
+<span>micro:bit</span>
+<span>DC Motors</span>
+<span>Servo Motors</span>
+<span>3D Printed Claw</span>
+<span>Cardboard Chassis</span>
+</div>
+</div>
 
-                <!-- Version 2 -->
-                <div style="margin-top: 2rem; padding: 2rem; background: var(--bg-card); border-radius: 16px; border: 2px solid rgba(168, 85, 247, 0.3); position: relative;">
-                    <div style="position: absolute; top: -15px; right: 2rem; background: linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(34, 211, 238, 0.95)); color: var(--bg-primary); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);">
-                        🏆 Competition Winner
+<div>
+<div>
+                         Competition Winner
                     </div>
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; margin-top: 0.5rem;">
-                        <h3 style="font-size: 1.8rem; font-family: var(--font-display); color: var(--text-primary); margin: 0;">V2</h3>
-                        <span style="padding: 0.4rem 1rem; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 20px; font-size: 0.85rem; color: var(--accent-secondary);">Tech Under 20</span>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+<div>
+<h3>V2</h3>
+<span>Tech Under 20</span>
+</div>
+<p>
                         For Version 2, we moved away from the cardboard chassis and 3D-printed a professional chassis for the robot. 
                         We also upgraded the control system to an Arduino microcontroller. In this version, we focused primarily on 
                         improving movement and body design, with less emphasis on the claw mechanism. However, after finalizing the 
                         new chassis, we discovered that the old claw design was incompatible with the new body structure.
                     </p>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+<p>
                         With the Tech Under 20 competition approaching in just one week, we didn't have time to design an elaborate 
                         claw arm like the previous version. Instead, we quickly 3D-printed a simplified, smaller claw that worked 
                         with the new body design. Beyond the technical development, we also had to create a comprehensive business 
                         pitch and proposal, as TU20 is an entrepreneurship competition focusing on real-world marketability and impact. 
-                        This version, along with our business presentation, won us the <strong style="color: var(--accent-primary);">Best Tech Team Award</strong> at the 2024 Tech Under 20 Cup.
+                        This version, along with our business presentation, won us the <strong>Best Tech Team Award</strong> at the 2024 Tech Under 20 Cup.
                     </p>
-                    <div class="project-tech" style="margin-top: 1.5rem;">
-                        <span>Arduino</span>
-                        <span>C/C++</span>
-                        <span>DC Motors</span>
-                        <span>3D Printed Chassis</span>
-                        <span>3D Printed Claw</span>
-                        <span>Business Pitch</span>
-                    </div>
-                </div>
+<div class="project-tech">
+<span>Arduino</span>
+<span>C/C++</span>
+<span>DC Motors</span>
+<span>3D Printed Chassis</span>
+<span>3D Printed Claw</span>
+<span>Business Pitch</span>
+</div>
+</div>
 
-                <!-- Version 3 -->
-                <div style="margin-top: 2rem; padding: 2rem; background: var(--bg-card); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); opacity: 0.9;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-                        <h3 style="font-size: 1.8rem; font-family: var(--font-display); color: var(--text-primary); margin: 0;">V3</h3>
-                        <span style="padding: 0.4rem 1rem; background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 20px; font-size: 0.85rem; color: #FFC107;">In Development</span>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
-                        Version 3 is currently being developed by my teammate <strong style="color: var(--text-primary);">Subu</strong>, 
+<div>
+<div>
+<h3>V3</h3>
+<span>In Development</span>
+</div>
+<p>
+                        Version 3 is currently being developed by my teammate <strong>Subu</strong>, 
                         who has taken over all operations as he wants to pursue this project even further. Subu is continuing the 
                         development independently, building upon the foundation we established together. I'm excited to see how 
                         he takes A.L.T.R. to the next level.
                     </p>
-                    <div style="margin-top: 1.5rem;">
-                        <a href="https://www.linkedin.com/in/sububalakumar/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem; background: var(--gradient-primary); color: var(--bg-primary); text-decoration: none; border-radius: 8px; font-weight: 600; transition: var(--transition-medium);">
-                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                            <span>Connect with Subu on LinkedIn</span>
-                        </a>
-                    </div>
-                </div>
-            </section>
+<div>
+<a href="https://www.linkedin.com/in/sububalakumar/" rel="noopener noreferrer" target="_blank">
 
-            <!-- Media Gallery -->
-            <section class="content-section" style="margin-bottom: 4rem;">
-                <h2 class="content-title">Media Gallery</h2>
-                
-                <!-- V1 Photos -->
-                <div style="margin-bottom: 3rem;">
-                    <h3 style="font-size: 1.3rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1.5rem;">Version 1 - Prototype Photos</h3>
-                    <div class="gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                        <div class="gallery-item" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                            <div class="image-wrapper" style="position: relative; cursor: pointer;" onclick="openLightbox('media/altr/v1-photo-1.jpg', 'A.L.T.R. V1 - Cardboard Chassis with 3D Printed Claw')">
-                                <img src="media/altr/v1-photo-1.jpg" alt="A.L.T.R. V1 Prototype" class="gallery-image" style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.3s;">
-                                <div class="zoom-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width: 40px; height: 40px;">
-                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="padding: 1rem;">
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">V1 Prototype - Side View</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                            <div class="image-wrapper" style="position: relative; cursor: pointer;" onclick="openLightbox('media/altr/v1-photo-2.jpg', 'A.L.T.R. V1 - Side View')">
-                                <img src="media/altr/v1-photo-2.jpg" alt="A.L.T.R. V1 Side View" class="gallery-image" style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.3s;">
-                                <div class="zoom-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width: 40px; height: 40px;">
-                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="padding: 1rem;">
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">V1 Prototype - Top View</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                            <div class="image-wrapper" style="position: relative; cursor: pointer;" onclick="openLightbox('media/altr/v1-photo-3.jpg', 'A.L.T.R. V1 - Claw Mechanism')">
-                                <img src="media/altr/v1-photo-3.jpg" alt="A.L.T.R. V1 Claw Detail" class="gallery-image" style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.3s;">
-                                <div class="zoom-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width: 40px; height: 40px;">
-                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="padding: 1rem;">
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">V1 Prototype - Claw Detail</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<span>Connect with Subu on LinkedIn</span>
+</a>
+</div>
+</div>
+</div><div class="chapter" id="part-2"><h2>Prototype gallery</h2>
 
-                <!-- V2 Photos -->
-                <div style="margin-bottom: 3rem;">
-                    <h3 style="font-size: 1.3rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1.5rem;">Version 2 - Prototype Photos</h3>
-                    <div class="gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                        <div class="gallery-item" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                            <div class="image-wrapper" style="position: relative; cursor: pointer;" onclick="openLightbox('media/altr/V2-Photo-1.png', 'A.L.T.R. V2 - 3D Printed Chassis with Electronics')">
-                                <img src="media/altr/V2-Photo-1.png" alt="A.L.T.R. V2 Prototype" class="gallery-image" style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.3s;">
-                                <div class="zoom-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width: 40px; height: 40px;">
-                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="padding: 1rem;">
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">V2 Prototype - Internal Electronics</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                            <div class="image-wrapper" style="position: relative; cursor: pointer;" onclick="openLightbox('media/altr/V2-Photo-2.png', 'A.L.T.R. V2 - Assembly Setup')">
-                                <img src="media/altr/V2-Photo-2.png" alt="A.L.T.R. V2 Assembly" class="gallery-image" style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.3s;">
-                                <div class="zoom-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width: 40px; height: 40px;">
-                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div style="padding: 1rem;">
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">V2 Prototype - Assembly Setup</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- V2 Videos -->
-                <div>
-                    <h3 style="font-size: 1.3rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1.5rem;">Version 2 - Rough Demo Videos</h3>
-                    <div class="gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
-                        <div style="background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.1);">
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; margin-bottom: 1rem;">
-                                <video controls preload="metadata" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 8px;">
-                                    <source src="media/altr/v2-video-1.mp4" type="video/mp4">
+<div>
+<h3>Version 1 - Prototype Photos</h3>
+<div class="gallery-grid">
+<div class="gallery-item">
+<div class="image-wrapper">
+<button aria-label="Enlarge A.L.T.R. V1 side view" class="zoom" type="button"><img alt="A.L.T.R. V1 side view" class="gallery-image" loading="lazy" src="media/altr/v1-photo-1.jpg"/></button>
+
+</div>
+<div>
+<p>V1 Prototype - Side View</p>
+</div>
+</div>
+<div class="gallery-item">
+<div class="image-wrapper">
+<button aria-label="Enlarge A.L.T.R. V1 top view" class="zoom" type="button"><img alt="A.L.T.R. V1 top view" class="gallery-image" loading="lazy" src="media/altr/v1-photo-2.jpg"/></button>
+
+</div>
+<div>
+<p>V1 Prototype - Top View</p>
+</div>
+</div>
+<div class="gallery-item">
+<div class="image-wrapper">
+<button aria-label="Enlarge A.L.T.R. V1 Claw Detail" class="zoom" type="button"><img alt="A.L.T.R. V1 Claw Detail" class="gallery-image" loading="lazy" src="media/altr/v1-photo-3.jpg"/></button>
+
+</div>
+<div>
+<p>V1 Prototype - Claw Detail</p>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<h3>Version 2 - Prototype Photos</h3>
+<div class="gallery-grid">
+<div class="gallery-item">
+<div class="image-wrapper">
+<button aria-label="Enlarge A.L.T.R. V2 Prototype" class="zoom" type="button"><img alt="A.L.T.R. V2 Prototype" class="gallery-image" loading="lazy" src="media/altr/V2-Photo-1.png"/></button>
+
+</div>
+<div>
+<p>V2 Prototype - Internal Electronics</p>
+</div>
+</div>
+<div class="gallery-item">
+<div class="image-wrapper">
+<button aria-label="Enlarge A.L.T.R. V2 Assembly" class="zoom" type="button"><img alt="A.L.T.R. V2 Assembly" class="gallery-image" loading="lazy" src="media/altr/V2-Photo-2.png"/></button>
+
+</div>
+<div>
+<p>V2 Prototype - Assembly Setup</p>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<h3>Version 2 - Rough Demo Videos</h3>
+<div class="gallery-grid">
+<div>
+<div>
+<video controls="" playsinline="" preload="metadata">
+<source src="media/altr/v2-video-1.mp4" type="video/mp4"/>
                                     Your browser does not support the video tag.
                                 </video>
-                            </div>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center; margin: 0;">V2 - Robot Obstacle Demo</p>
-                        </div>
-                        <div style="background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.1);">
-                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; margin-bottom: 1rem;">
-                                <video controls preload="metadata" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 8px;">
-                                    <source src="media/altr/v2-video-2.mp4" type="video/mp4">
+</div>
+<p>V2 - Robot Obstacle Demo</p>
+</div>
+<div>
+<div>
+<video controls="" playsinline="" preload="metadata">
+<source src="media/altr/v2-video-2.mp4" type="video/mp4"/>
                                     Your browser does not support the video tag.
                                 </video>
-                            </div>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center; margin: 0;">V2 - Robot Movement Demo</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+</div>
+<p>V2 - Robot Movement Demo</p>
+</div>
+</div>
+</div>
+</div><div class="chapter" id="part-3"><h2>The competition</h2>
 
-            <!-- Certificate & Documents -->
-            <section class="content-section" style="margin-bottom: 4rem;">
-                <h2 class="content-title">Competition Documents & Certificate</h2>
-                <div class="content-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <div style="padding: 2rem; background: var(--bg-card); border-radius: 16px; border: 2px solid rgba(168, 85, 247, 0.3); text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: 1rem;">🏆</div>
-                            <h3 style="font-size: 1.5rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1rem;">Best Tech Team Award</h3>
-                            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Tech Under 20 Cup 2024</p>
-                            <div class="image-wrapper" style="position: relative; cursor: pointer; margin: 0 auto; max-width: 100%;" onclick="openLightbox('media/altr/certificate.jpg', 'Best Tech Team Award - Tech Under 20 2024')">
-                                <img src="media/altr/certificate.jpg" alt="Best Tech Team Certificate" style="width: 100%; max-width: 400px; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
-                                <div class="zoom-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; border-radius: 8px;">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width: 40px; height: 40px;">
-                                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div style="padding: 2rem; background: var(--bg-card); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
-                            <h3 style="font-size: 1.3rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1.5rem;">Competition Documents</h3>
-                            <div style="display: flex; flex-direction: column; gap: 1rem;">
-                                <a href="media/altr/business-plan.pdf" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--bg-secondary); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); text-decoration: none; transition: var(--transition-medium);">
-                                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--bg-primary)" stroke-width="2" width="24" height="24">
-                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                                        </svg>
-                                    </div>
-                                    <div style="flex: 1;">
-                                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">Business Plan</div>
-                                        <div style="font-size: 0.85rem; color: var(--text-secondary);">TU20 Competition Submission</div>
-                                    </div>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="color: var(--text-secondary);">
-                                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                                    </svg>
-                                </a>
-                                <a href="media/altr/business-proposal.pdf" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--bg-secondary); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); text-decoration: none; transition: var(--transition-medium);">
-                                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--bg-primary)" stroke-width="2" width="24" height="24">
-                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                                        </svg>
-                                    </div>
-                                    <div style="flex: 1;">
-                                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">Business Proposal</div>
-                                        <div style="font-size: 0.85rem; color: var(--text-secondary);">TU20 Competition Submission</div>
-                                    </div>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="color: var(--text-secondary);">
-                                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+<div class="content-grid">
+<div>
+<div>
+<div></div>
+<h3>Best Tech Team Award</h3>
+<p>Tech Under 20 Cup 2024</p>
+<div class="image-wrapper">
+<button aria-label="Enlarge Best Tech Team Certificate" class="zoom" type="button"><img alt="Best Tech Team Certificate" loading="lazy" src="media/altr/certificate.jpg"/></button>
 
-            <!-- Code Section -->
-            <section class="content-section" style="margin-bottom: 4rem;">
-                <h2 class="content-title">Control System Code</h2>
-                <div style="margin-top: 2rem; padding: 3rem 2rem; background: var(--bg-card); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
-                    <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem; margin-bottom: 1.5rem;">
-                        Code for <strong style="color: var(--text-primary);">V1</strong> and <strong style="color: var(--text-primary);">V2</strong> is unavailable.
+</div>
+</div>
+</div>
+<div>
+<div>
+<h3>Competition Documents</h3>
+<div>
+<a href="media/altr/business-plan.pdf" rel="noopener noreferrer" target="_blank">
+<div>
+
+</div>
+<div>
+<div>Business Plan</div>
+<div>TU20 Competition Submission</div>
+</div>
+
+</a>
+<a href="media/altr/business-proposal.pdf" rel="noopener noreferrer" target="_blank">
+<div>
+
+</div>
+<div>
+<div>Business Proposal</div>
+<div>TU20 Competition Submission</div>
+</div>
+
+</a>
+</div>
+</div>
+</div>
+</div>
+</div><div class="chapter" id="part-4"><h2>Control code</h2>
+
+<div>
+<p>
+                        Code for <strong>V1</strong> and <strong>V2</strong> is unavailable.
                     </p>
-                    <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">
-                        If you want to see code for <strong style="color: var(--text-primary);">V3</strong>, reach out to <strong style="color: var(--accent-primary);">Subu</strong>.
+<p>
+                        If you want to see code for <strong>V3</strong>, reach out to <strong>Subu</strong>.
                     </p>
-                    <div>
-                        <a href="https://www.linkedin.com/in/sububalakumar/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem; background: var(--gradient-primary); color: var(--bg-primary); text-decoration: none; border-radius: 8px; font-weight: 600; transition: var(--transition-medium);">
-                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                            <span>Connect with Subu on LinkedIn</span>
-                        </a>
-                    </div>
-                </div>
-            </section>
+<div>
+<a href="https://www.linkedin.com/in/sububalakumar/" rel="noopener noreferrer" target="_blank">
 
-            <!-- Skills & Technologies -->
-            <section class="content-section" style="margin-bottom: 4rem;">
-                <h2 class="content-title">Skills & Technologies Developed</h2>
-                <div class="content-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <h3 style="font-size: 1.2rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1.5rem;">Technical Skills</h3>
-                        <ul style="list-style: none; padding: 0; margin: 0;">
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Arduino programming and embedded systems</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Motor control (DC and servo motors)</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Sensor integration and calibration</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">3D design and printing</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Mechanical design and prototyping</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Iterative design and problem-solving</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 style="font-size: 1.2rem; font-family: var(--font-display); color: var(--text-primary); margin-bottom: 1.5rem;">Professional Skills</h3>
-                        <ul style="list-style: none; padding: 0; margin: 0;">
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Business pitch development</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Competition presentation</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Team collaboration</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Project management under constraints</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Real-world problem identification</span>
-                            </li>
-                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
-                                <span style="color: var(--accent-primary);">▹</span>
-                                <span style="color: var(--text-secondary);">Entrepreneurship thinking</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
+<span>Connect with Subu on LinkedIn</span>
+</a>
+</div>
+</div>
+</div><div class="chapter" id="part-5"><h2>Skills</h2>
 
-    <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-        <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close lightbox">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 6L6 18M6 6l12 12"/>
-            </svg>
-        </button>
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <img id="lightbox-image" src="" alt="">
-            <p id="lightbox-caption"></p>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        // Lightbox functionality
-        function openLightbox(imageSrc, caption) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImage = document.getElementById('lightbox-image');
-            const lightboxCaption = document.getElementById('lightbox-caption');
-            
-            lightboxImage.src = imageSrc;
-            lightboxCaption.textContent = caption;
-            lightbox.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox(event) {
-            if (event.target.id === 'lightbox' || event.target.closest('.lightbox-close')) {
-                const lightbox = document.getElementById('lightbox');
-                lightbox.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                const lightbox = document.getElementById('lightbox');
-                if (lightbox.style.display === 'flex') {
-                    closeLightbox({ target: lightbox });
-                }
-            }
-        });
-
-        // Add hover effects to image wrappers
-        document.querySelectorAll('.image-wrapper').forEach(wrapper => {
-            wrapper.addEventListener('mouseenter', function() {
-                const overlay = this.querySelector('.zoom-overlay');
-                if (overlay) overlay.style.opacity = '1';
-            });
-            
-            wrapper.addEventListener('mouseleave', function() {
-                const overlay = this.querySelector('.zoom-overlay');
-                if (overlay) overlay.style.opacity = '0';
-            });
-        });
-
-    </script>
-</body>
-</html>
-
+<div class="content-grid">
+<div>
+<h3>Technical Skills</h3>
+<ul>
+<li>
+<span>▹</span>
+<span>Arduino programming and embedded systems</span>
+</li>
+<li>
+<span>▹</span>
+<span>Motor control (DC and servo motors)</span>
+</li>
+<li>
+<span>▹</span>
+<span>Sensor integration and calibration</span>
+</li>
+<li>
+<span>▹</span>
+<span>3D design and printing</span>
+</li>
+<li>
+<span>▹</span>
+<span>Mechanical design and prototyping</span>
+</li>
+<li>
+<span>▹</span>
+<span>Iterative design and problem-solving</span>
+</li>
+</ul>
+</div>
+<div>
+<h3>Professional Skills</h3>
+<ul>
+<li>
+<span>▹</span>
+<span>Business pitch development</span>
+</li>
+<li>
+<span>▹</span>
+<span>Competition presentation</span>
+</li>
+<li>
+<span>▹</span>
+<span>Team collaboration</span>
+</li>
+<li>
+<span>▹</span>
+<span>Project management under constraints</span>
+</li>
+<li>
+<span>▹</span>
+<span>Real-world problem identification</span>
+</li>
+<li>
+<span>▹</span>
+<span>Entrepreneurship thinking</span>
+</li>
+</ul>
+</div>
+</div>
+</div></div></div>
+<a href="project3.html" class="nextcase"><span>Next project</span>Motion-activated treat dispenser ↗</a><footer><a href="#top" class="logo">Shayan Siddiqui</a><a href="#top">Back to top ↑</a></footer>
+<dialog><button class="close">Close ×</button><img alt=""><div><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button></div></dialog>
+<script src="stories.js"></script></body></html>

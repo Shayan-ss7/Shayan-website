@@ -1,456 +1,205 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Motion-Activated Treat Dispenser | Project 3</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="project-styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-        .p3-media-card {
-            overflow: hidden;
-            position: relative;
-        }
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Motion-activated treat dispenser · Shayan Siddiqui</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stories.css">
+<body class="detail" id="top"><header><a href="index.html#top" class="logo">Shayan Siddiqui</a><nav><a href="index.html#projects">Projects</a><a href="index.html#coursework">Coursework</a><a href="index.html#contact">Contact</a>
+<button class="theme" aria-label="Dark mode" title="Toggle light and dark"><span class="sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span><span class="moon"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></span></button></nav></header>
+<div class="opening"><a class="back" href="index.html#coursework">← All coursework</a>
+<h1>Motion-activated treat dispenser</h1><div class="label">Accessible design · Arduino · Ultrasonic sensing</div>
+<div class="lead"><div class="player"><video controls playsinline preload="none" poster="project3.jpg" src="media/p3/p3_demo.mp4" aria-label="Motion-activated treat dispenser demo"></video></div><div><h2>One wave. Why did it dispense twice?</h2><p>We built a dispenser that detects a hand about 15 cm away. A motor turns a screw to release treats. In testing, the readings jumped even when the hand stayed still.</p><p>I helped integrate the sensor and motor. When we saw the readings flicker, we tested a reset rule. After one serving, the dispenser would wait for the hand to move away before accepting another trigger.</p></div></div></div>
+<div class="paper"><aside><a href="#part-1">The brief</a><a href="#part-2">Inside the build</a><a href="#part-3">Design process</a><a href="#part-4">Reflection</a><a href="#part-5">Skills</a></aside><div class="chapters-list"><div class="chapter" id="part-1"><h2>The brief</h2>
 
-        .p3-media-img {
-            transition: transform 0.35s ease;
-            transform-origin: center;
-        }
+<p class="section-subtitle">Final prototype overview</p>
+<div class="highlight-card">
+<div>
+<a class="btn btn-primary" href="media/p3/p3-final-report.pdf" rel="noopener noreferrer" target="_blank">
 
-        .p3-media-small {
-            cursor: zoom-in;
-        }
+<span>Open Final Report</span>
+</a>
+<a class="btn btn-secondary" download="" href="media/p3/p3-final-report.pdf">
 
-        .p3-media-card:hover .p3-media-small {
-            transform: scale(1.08);
-        }
+<span>Download Report</span>
+</a>
+<a class="btn btn-primary" href="media/p3/p3-final-presentation.pdf" rel="noopener noreferrer" target="_blank">
 
-        .p3-media-card .zoom-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-        }
+<span>Open Final Presentation</span>
+</a>
+<a class="btn btn-secondary" download="" href="media/p3/p3-final-presentation.pdf">
 
-        .p3-media-card:hover .zoom-overlay {
-            opacity: 1;
-        }
-
-        .p3-media-card .zoom-overlay svg {
-            width: 36px;
-            height: 36px;
-            stroke: #fff;
-            opacity: 0.95;
-        }
-
-        .p3-lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: rgba(0, 0, 0, 0.85);
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-        }
-
-        .p3-lightbox-content {
-            max-width: min(96vw, 1200px);
-            max-height: 92vh;
-        }
-
-        .p3-lightbox img {
-            max-width: 100%;
-            max-height: 82vh;
-            border-radius: 10px;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .p3-lightbox-caption {
-            margin-top: 0.75rem;
-            text-align: center;
-            color: var(--text-secondary);
-        }
-
-        .p3-lightbox-close {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: #fff;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Allow long code dropdowns to fully expand */
-        .accordion-item.p3-code-dropdown.active .accordion-content {
-            max-height: 2400px;
-        }
-    </style>
-</head>
-<body>
-    <!-- Animated Background -->
-    <div class="bg-grid"></div>
-    <div class="gradient-orb orb-1"></div>
-    <div class="gradient-orb orb-2"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Shayan<span class="logo-bracket">/&gt;</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#projects" class="nav-link">Projects</a></li>
-                <li><a href="index.html#coursework" class="nav-link active">Course Work</a></li>
-                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <a href="index.html#coursework" class="back-link animate-on-scroll">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 12H5M12 19l-7-7 7-7"/>
-                </svg>
-                <span>Back to Course Work</span>
-            </a>
-            
-            <div class="project-hero-content">
-                <div class="project-meta animate-on-scroll">
-                    <span class="project-tag">ENGINEER 1P13 • Project Three: Power in Community</span>
-                    <span class="project-date">Winter 2026</span>
-                </div>
-                <h1 class="project-hero-title animate-on-scroll">
-                    Motion-Activated<br>
-                    <span class="gradient-text">Treat Dispenser</span>
-                </h1>
-                <p class="project-hero-description animate-on-scroll">
-                    A client-focused prototype designed to help someone with limited dexterity play with their dog more
-                    comfortably.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tabs Navigation -->
-    <section class="project-tabs-section">
-        <div class="container">
-            <div class="tabs-wrapper">
-                <button class="tab-btn active" data-tab="narrative">
-                    <span class="tab-icon">📖</span>
-                    Project Narrative
-                </button>
-                <button class="tab-btn" data-tab="reflection">
-                    <span class="tab-icon">💭</span>
-                    Reflection
-                </button>
-                <button class="tab-btn" data-tab="media">
-                    <span class="tab-icon">📸</span>
-                    Media & Gallery
-                </button>
-                <button class="tab-btn" data-tab="process">
-                    <span class="tab-icon">⚙️</span>
-                    Design Process
-                </button>
-                <button class="tab-btn" data-tab="skills">
-                    <span class="tab-icon">🛠️</span>
-                    Skills Developed
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tab Contents -->
-    <main class="project-main">
-        <div class="container">
-
-            <!-- ==================== NARRATIVE TAB ==================== -->
-            <div id="narrative" class="tab-content active">
-                <div class="content-section">
-                    <h2 class="content-title">Project Narrative</h2>
-                    <p class="section-subtitle">Final prototype overview</p>
-
-                    <div class="highlight-card" style="margin-bottom: 2rem;">
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; align-items: stretch;">
-                            <a href="media/p3/p3-final-report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
-                                </svg>
-                                <span>Open Final Report</span>
-                            </a>
-                            <a href="media/p3/p3-final-report.pdf" download class="btn btn-secondary" style="justify-content:center;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                                </svg>
-                                <span>Download Report</span>
-                            </a>
-                            <a href="media/p3/p3-final-presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                                    <rect x="3" y="4" width="18" height="14" rx="2"/>
-                                    <path d="M8 21h8M12 18v3"/>
-                                </svg>
-                                <span>Open Final Presentation</span>
-                            </a>
-                            <a href="media/p3/p3-final-presentation.pdf" download class="btn btn-secondary" style="justify-content:center;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                                </svg>
-                                <span>Download Presentation</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="content-grid">
-                        <div class="content-text">
-                            <p class="lead-text">
+<span>Download Presentation</span>
+</a>
+</div>
+</div>
+<div class="content-grid">
+<div class="content-text">
+<p class="lead-text">
                                 Our team is building a <strong>motion-activated treat dispenser</strong> for a client named <strong>Mark</strong>,
                                 with the goal of reducing strain from grip-based tasks and helping him play with his dog more independently.
                             </p>
-                            <p>
+<p>
                                 The current prototype uses an <strong>Archimedes screw</strong> mechanism to dispense treats in small amounts.
                                 An <strong>ultrasonic sensor</strong> detects a hand within about <strong>15 cm</strong>, then an <strong>Arduino Uno</strong>
                                 triggers a <strong>12V DC motor</strong> (through a motor controller) to rotate the screw. A compound gear train is used
                                 to increase torque for more consistent dispensing.
                             </p>
-                            <p style="margin-bottom: 0;">
+<p>
                                 Based on early testing, the prototype can dispense roughly <strong>3–4 treats</strong> per trigger and is designed to be
                                 lightweight and portable (current form factor is approximately <strong>31 x 14 x 12 cm</strong>).
                             </p>
-                        </div>
+</div>
+<div class="highlight-card">
 
-                        <div class="highlight-card">
-                            <div class="highlight-icon">🎯</div>
-                            <h4>Design Focus</h4>
-                            <p style="margin-bottom: 0;">
+<h4>Design Focus</h4>
+<p>
                                 Reliable, low-effort activation and consistent treat output, with a form factor that fits comfortably on a wheelchair.
                             </p>
-                        </div>
-                    </div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Objectives and Outcome</h3>
+<div class="features-grid">
+<div class="feature-card">
 
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Objectives and Outcome</h3>
-                        <div class="features-grid">
-                            <div class="feature-card">
-                                <div class="feature-icon">✅</div>
-                                <h3>What We Aimed For</h3>
-                                <p>
+<h3>What We Aimed For</h3>
+<p>
                                     Create an intuitive, portable, lightweight, and durable prototype that allows treat dispensing
                                     with minimal hand strain and no button pressing.
                                 </p>
-                            </div>
-                            <div class="feature-card">
-                                <div class="feature-icon">📊</div>
-                                <h3>Measured Results</h3>
-                                <p>
+</div>
+<div class="feature-card">
+
+<h3>Measured Results</h3>
+<p>
                                     Weight: <strong>386 g</strong> (target &lt; 1 kg), Dimensions: <strong>31 x 14 x 12 cm</strong>,
                                     Output: <strong>about 3-4 treats per trigger</strong>, Intuitiveness test average: <strong>8.6/10</strong>.
                                 </p>
-                            </div>
-                            <div class="feature-card">
-                                <div class="feature-icon">🧪</div>
-                                <h3>How We Validated</h3>
-                                <p>
+</div>
+<div class="feature-card">
+
+<h3>How We Validated</h3>
+<p>
                                     Team testing included trigger reliability checks, portability checks, peer usability trials,
                                     and physical stress simulation (including transport/bike-style bump testing).
                                 </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">My Contributions (SME Role)</h3>
-                        <p class="section-subtitle" style="margin-bottom: 1rem;">
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">My Contributions (SME Role)</h3>
+<p class="section-subtitle">
                             In Project 3, my role was Subject Matter Expert (SME) within the team.
                         </p>
-                        <ul class="contribution-list">
-                            <li><strong>Research leadership (SME):</strong> Co-created the full master sources document with the other SME and compiled research contributions from the whole team into one organized reference base.</li>
-                            <li><strong>Background research and client context:</strong> Helped frame client needs around dexterity, mobility, and accessible interaction.</li>
-                            <li><strong>Design integration:</strong> Contributed to linking sensing, control logic, and mechanical output into one workflow.</li>
-                            <li><strong>Testing and iteration decisions:</strong> Used test observations to support threshold and reliability improvements in the trigger behavior.</li>
-                            <li><strong>Documentation and communication:</strong> Contributed to report/presentation content and translation of technical results into clear design rationale.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+<ul class="contribution-list">
+<li><strong>Research leadership (SME):</strong> Co-created the full master sources document with the other SME and compiled research contributions from the whole team into one organized reference base.</li>
+<li><strong>Background research and client context:</strong> Helped frame client needs around dexterity, mobility, and accessible interaction.</li>
+<li><strong>Design integration:</strong> Contributed to linking sensing, control logic, and mechanical output into one workflow.</li>
+<li><strong>Testing and iteration decisions:</strong> Used test observations to support threshold and reliability improvements in the trigger behavior.</li>
+<li><strong>Documentation and communication:</strong> Contributed to report/presentation content and translation of technical results into clear design rationale.</li>
+</ul>
+</div>
+</div><div class="chapter" id="part-2"><h2>Inside the build</h2>
 
-            <!-- ==================== REFLECTION TAB ==================== -->
-            <div id="reflection" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Project 3 Reflection</h2>
-                    <p class="section-subtitle">Three-stage model: What? So What? Now What?</p>
+<p class="section-subtitle">Final prototype photos and demo media</p>
+<div class="content-section">
+<h3 class="content-title">Concept Development</h3>
+<div class="gallery-grid">
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Initial concept sketch 1" class="zoom" type="button"><img alt="Initial concept sketch 1" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_initial-concept1.jpg"/></button>
 
-                    <p style="color: var(--text-muted); font-size: 1rem; margin-top: -2rem; margin-bottom: 2.5rem;">
-                        Name: Shayan Siddiqui &nbsp;•&nbsp; MacID: <span style="color: var(--accent-primary); font-weight: 700;">Siddm47</span>
-                    </p>
+<div><p>Initial concept 1</p></div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Initial concept sketch 2" class="zoom" type="button"><img alt="Initial concept sketch 2" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_initial-concept2.jpg"/></button>
 
-                    <div class="reflection-content">
-                        <blockquote class="reflection-quote">
-                            "Early testing turned our design assumptions into evidence we could trust."
-                        </blockquote>
+<div><p>Initial concept 2</p></div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Alternative concept 1" class="zoom" type="button"><img alt="Alternative concept 1" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_other-idea1.png"/></button>
 
-                        <div class="reflection-block">
-                            <h3>🔎 What?</h3>
-                            <p>
-                                During Project 3 in our design studio, my biggest “wait, we need to rethink this” moment happened when we first tested our Arduino prototype using an ultrasonic sensor and a DC motor, and it kept triggering at the wrong time. I expected one clear distance reading and one motor activation, but during testing the distance values jumped around, so the motor would start, stop, or activate twice even when nothing changed. We were testing feasibility, basically whether the idea could work reliably in real use, and this test showed our first logic was not reliable. The turning point was watching the serial monitor flicker and hearing the motor buzz on and off, because it made it obvious that noise was causing false triggers. We decided we needed a better trigger threshold and an “armed” reset rule so the system would only trigger once and then wait until the hand moved away. After changing the code to trigger when the distance crosses a set point and lock until it crosses a reset point, the behavior became predictable instead of random. This challenged my assumption that a design that works “on paper” will behave the same in real life, and it pushed us to rely on test evidence instead of guessing.
-                            </p>
-                        </div>
+<div><p>Alternative idea 1</p></div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Alternative concept 2" class="zoom" type="button"><img alt="Alternative concept 2" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_other-idea2.png"/></button>
 
-                        <div class="reflection-block">
-                            <h3>🧠 So What?</h3>
-                            <p>
-                                This incident taught me that early testing matters because it exposes real problems before you invest more time building the full system. I had a misconception that “correct code” automatically means reliable behavior, but real sensor data is messy and design decisions have to account for noise and timing. It also improved my decision-making because we stopped choosing fixes based on what sounded right and started choosing fixes based on what we observed and measured. The outcome of testing early was that we caught the reliability issue when it was still quick to fix, and we avoided building the rest of the design on top of a weak trigger system. If we waited to test until later, the same problem would have shown up under deadline pressure and the redesign would have taken longer.
-                            </p>
-                        </div>
+<div><p>Alternative idea 2</p></div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Alternative concept 3" class="zoom" type="button"><img alt="Alternative concept 3" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_other-idea3.png"/></button>
 
-                        <div class="reflection-block">
-                            <h3>🚀 Now What?</h3>
-                            <p>
-                                I learned that testing needs to be planned early, not saved for the end, because real-world data will always reveal failure points that sketches and ideal code will not. This matters to me as an engineer because reliability affects safety, performance, and user trust, so my decisions need to be evidence-based. Next time, I will test a simple version early, run repeated trials (for example 10 tests per condition), and write clear pass criteria like “one trigger per approach and zero false triggers” before I lock in thresholds or mechanisms.
-                            </p>
-                        </div>
+<div><p>Alternative idea 3</p></div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Refined prototype concept" class="zoom" type="button"><img alt="Refined prototype concept" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_refined-prototype.jpg"/></button>
 
-                    </div>
-                </div>
-            </div>
+<div><p>Refined prototype concept</p></div>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Prototype Photos</h3>
+<div class="gallery-grid">
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Motion-Activated Treat Dispenser - front angle view" class="zoom" type="button"><img alt="Motion-Activated Treat Dispenser - front angle view" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype1.jpeg"/></button>
 
-            <!-- ==================== MEDIA TAB ==================== -->
-            <div id="media" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Media & Gallery</h2>
-                    <p class="section-subtitle">Final prototype photos and demo media</p>
+<div>
+<p>Front angle view of final prototype</p>
+</div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Motion-Activated Treat Dispenser - internal component layout" class="zoom" type="button"><img alt="Motion-Activated Treat Dispenser - internal component layout" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype2.jpeg"/></button>
 
-                    <div class="content-section" style="margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Concept Development</h3>
-                        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_initial-concept1.jpg" alt="Initial concept sketch 1" class="p3-media-img p3-media-small" style="width: 100%; height: 210px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 0.9rem;"><p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Initial concept 1</p></div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_initial-concept2.jpg" alt="Initial concept sketch 2" class="p3-media-img p3-media-small" style="width: 100%; height: 210px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 0.9rem;"><p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Initial concept 2</p></div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_other-idea1.png" alt="Alternative concept 1" class="p3-media-img p3-media-small" style="width: 100%; height: 210px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 0.9rem;"><p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Alternative idea 1</p></div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_other-idea2.png" alt="Alternative concept 2" class="p3-media-img p3-media-small" style="width: 100%; height: 210px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 0.9rem;"><p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Alternative idea 2</p></div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_other-idea3.png" alt="Alternative concept 3" class="p3-media-img p3-media-small" style="width: 100%; height: 210px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 0.9rem;"><p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Alternative idea 3</p></div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_refined-prototype.jpg" alt="Refined prototype concept" class="p3-media-img p3-media-small" style="width: 100%; height: 210px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 0.9rem;"><p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Refined prototype concept</p></div>
-                            </div>
-                        </div>
-                    </div>
+<div>
+<p>Internal view (electronics + screw/gear assembly)</p>
+</div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Motion-Activated Treat Dispenser - side perspective" class="zoom" type="button"><img alt="Motion-Activated Treat Dispenser - side perspective" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype3.jpeg"/></button>
 
-                    <div class="content-section" style="margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Prototype Photos</h3>
-                        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype1.jpeg" alt="Motion-Activated Treat Dispenser - front angle view" class="p3-media-img p3-media-small" style="width: 100%; height: 230px; object-fit: cover; display: block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <p style="margin: 0; color: var(--text-secondary);">Front angle view of final prototype</p>
-                                </div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype2.jpeg" alt="Motion-Activated Treat Dispenser - internal component layout" class="p3-media-img p3-media-small" style="width: 100%; height: 230px; object-fit: cover; display: block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <p style="margin: 0; color: var(--text-secondary);">Internal view (electronics + screw/gear assembly)</p>
-                                </div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype3.jpeg" alt="Motion-Activated Treat Dispenser - side perspective" class="p3-media-img p3-media-small" style="width: 100%; height: 230px; object-fit: cover; display: block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <p style="margin: 0; color: var(--text-secondary);">Side perspective showing output chute</p>
-                                </div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype4.jpeg" alt="Motion-Activated Treat Dispenser - profile view" class="p3-media-img p3-media-small" style="width: 100%; height: 230px; object-fit: cover; display: block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <p style="margin: 0; color: var(--text-secondary);">Profile view with top funnel container</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<div>
+<p>Side perspective showing output chute</p>
+</div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Motion-Activated Treat Dispenser - profile view" class="zoom" type="button"><img alt="Motion-Activated Treat Dispenser - profile view" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype4.jpeg"/></button>
 
-                    <div class="content-section" style="margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">CAD and Drawing Gallery</h3>
-                        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_cad-front.png" alt="CAD front view" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">CAD front view</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_cad-right.png" alt="CAD right view" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">CAD right view</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_cad-top.png" alt="CAD top view" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">CAD top view</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_cad-iso.png" alt="CAD isometric view" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">CAD isometric view</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_drawing1.png" alt="Engineering drawing 1" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Engineering drawing 1</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_drawing2.png" alt="Engineering drawing 2" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Engineering drawing 2</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_drawing3.png" alt="Engineering drawing 3" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Engineering drawing 3</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_drawing4.png" alt="Engineering drawing 4" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Engineering drawing 4</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_drawing5.png" alt="Engineering drawing 5" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Engineering drawing 5</p></div></div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="media/p3/cad-and-drawings/p3_drawing6.png" alt="Engineering drawing 6" class="p3-media-img p3-media-small" style="width:100%; height:210px; object-fit:cover;"><div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div><div style="padding:0.9rem;"><p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Engineering drawing 6</p></div></div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Schematic</h3>
-                        <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); max-width: 900px; margin: 0 auto;">
-                            <img src="media/p3/schematics/p3_tinkercad-schem.jpg" alt="Tinkercad circuit schematic" class="p3-media-img" style="width:100%; height:auto; display:block;">
-                            <div style="padding: 1rem;"><p style="margin: 0; color: var(--text-secondary);">Circuit schematic (Tinkercad)</p></div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Arduino Control Code</h3>
-                        <p class="section-subtitle" style="margin-bottom: 1rem;">
+<div>
+<p>Profile view with top funnel container</p>
+</div>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">CAD and Drawing Gallery</h3>
+<div class="gallery-grid">
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge CAD front view" class="zoom" type="button"><img alt="CAD front view" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_cad-front.png"/></button><div><p>CAD front view</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge CAD right view" class="zoom" type="button"><img alt="CAD right view" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_cad-right.png"/></button><div><p>CAD right view</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge CAD top view" class="zoom" type="button"><img alt="CAD top view" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_cad-top.png"/></button><div><p>CAD top view</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge CAD isometric view" class="zoom" type="button"><img alt="CAD isometric view" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_cad-iso.png"/></button><div><p>CAD isometric view</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge Engineering drawing 1" class="zoom" type="button"><img alt="Engineering drawing 1" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_drawing1.png"/></button><div><p>Engineering drawing 1</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge Engineering drawing 2" class="zoom" type="button"><img alt="Engineering drawing 2" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_drawing2.png"/></button><div><p>Engineering drawing 2</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge Engineering drawing 3" class="zoom" type="button"><img alt="Engineering drawing 3" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_drawing3.png"/></button><div><p>Engineering drawing 3</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge Engineering drawing 4" class="zoom" type="button"><img alt="Engineering drawing 4" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_drawing4.png"/></button><div><p>Engineering drawing 4</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge Engineering drawing 5" class="zoom" type="button"><img alt="Engineering drawing 5" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_drawing5.png"/></button><div><p>Engineering drawing 5</p></div></div>
+<div class="gallery-item p3-media-card"><button aria-label="Enlarge Engineering drawing 6" class="zoom" type="button"><img alt="Engineering drawing 6" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/cad-and-drawings/p3_drawing6.png"/></button><div><p>Engineering drawing 6</p></div></div>
+</div>
+</div>
+<div class="gallery-grid">
+<h3 class="content-title">Schematic</h3>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Tinkercad circuit schematic" class="zoom" type="button"><img alt="Tinkercad circuit schematic" class="p3-media-img" loading="lazy" src="media/p3/schematics/p3_tinkercad-schem.jpg"/></button>
+<div><p>Circuit schematic (Tinkercad)</p></div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Arduino Control Code</h3>
+<p class="section-subtitle">
                             Team implementation used for ultrasonic triggering and motor actuation.
                         </p>
-                        <div class="accordion">
-                            <div class="accordion-item p3-code-dropdown">
-                                <button class="accordion-header">
-                                    <span>View Full Arduino Code (.ino)</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M6 9l6 6 6-6"/>
-                                    </svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <pre class="code-block"><code>/*
+<div class="accordion">
+<p class="note-code">This code sample uses a timed pause between activations. The reflection describes a separate reset approach that waits for the hand to move away.</p><details class="accordion-item p3-code-dropdown">
+<summary class="accordion-header">
+<span>View Full Arduino Code (.ino)</span>
+
+</summary>
+<div class="accordion-content">
+<pre class="code-block"><code>/*
 Parts of code sampled from ENGINEER 1P13 Ultrasonic sensor sample workshop
 
 Some Sensor Info:
@@ -511,7 +260,7 @@ void loop()
   distance_cm = duration / 2 * speed_of_sound;
 
   // Distance threshold of 15 cm for Mark's hand
-  if (distance_cm > 15.0)
+  if (distance_cm &gt; 15.0)
   {
     digitalWrite(LED_PIN, HIGH); // Testing purposes
     delay(250);
@@ -539,334 +288,283 @@ void loop()
   Serial.print(distance_cm);
   Serial.println(" cm");
 }</code></pre>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-section" style="margin-bottom: 0;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Final Prototype Demo Video</h3>
-                        <div class="video-container" style="max-width: 900px; margin: 0 auto; background: var(--bg-card); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08);">
-                            <video controls preload="metadata" style="width: 100%; border-radius: 10px; display: block;">
-                                <source src="media/p3/p3_demo.mp4" type="video/mp4">
+</div>
+</details>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Final Prototype Demo Video</h3>
+<div class="video-container">
+<video controls="" playsinline="" preload="metadata">
+<source src="media/p3/p3_demo.mp4" type="video/mp4"/>
                                 Your browser does not support the video tag.
                             </video>
-                            <p style="text-align: center; margin-top: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+<p>
                                 Final prototype demonstration
                             </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+</div>
+</div>
+</div><div class="chapter" id="part-3"><h2>Design process</h2>
 
-            <!-- ==================== PROCESS TAB ==================== -->
-            <div id="process" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Design Process</h2>
-                    <p class="section-subtitle">How the design evolved from concept to final prototype</p>
+<p class="section-subtitle">How the design evolved from concept to final prototype</p>
+<div class="features-grid">
+<div class="feature-card">
 
-                    <div class="features-grid" style="margin-bottom: 2.5rem;">
-                        <div class="feature-card">
-                            <div class="feature-icon">🌳</div>
-                            <h3>Objective Tree</h3>
-                            <p>
+<h3>Objective Tree</h3>
+<p>
                                 We translated client needs into measurable goals: intuitive use, portability, low weight,
                                 durability, consistency, and cost-effectiveness.
                             </p>
-                            <div class="p3-media-card" style="margin-top: 1rem; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_Objective-Tree.png" alt="Objective tree diagram" class="p3-media-img p3-media-small" style="width:100%; display:block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                            </div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">🧮</div>
-                            <h3>Decision Matrix</h3>
-                            <p>
+<div class="p3-media-card">
+<button aria-label="Enlarge Objective tree diagram" class="zoom" type="button"><img alt="Objective tree diagram" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_Objective-Tree.png"/></button>
+
+</div>
+</div>
+<div class="feature-card">
+
+<h3>Decision Matrix</h3>
+<p>
                                 We compared five concepts against weighted criteria (durability, portability, lightweight,
                                 intuitiveness, cost, feasibility). The motion-activated dispenser ranked highest overall.
                             </p>
-                            <div class="p3-media-card" style="margin-top: 1rem; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_decistion-matrix.png" alt="Decision matrix table" class="p3-media-img p3-media-small" style="width:100%; display:block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                            </div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">🔁</div>
-                            <h3>Iteration Strategy</h3>
-                            <p>
+<div class="p3-media-card">
+<button aria-label="Enlarge Decision matrix table" class="zoom" type="button"><img alt="Decision matrix table" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_decistion-matrix.png"/></button>
+
+</div>
+</div>
+<div class="feature-card">
+
+<h3>Iteration Strategy</h3>
+<p>
                                 Each test cycle drove targeted changes to torque delivery, anti-jam behavior,
                                 and trigger reliability before final integration.
                             </p>
-                            <div class="p3-media-card" style="margin-top: 1rem; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
-                                <img src="media/p3/p3_refined-prototype.jpg" alt="Refined prototype stage" class="p3-media-img p3-media-small" style="width:100%; display:block;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                            </div>
-                        </div>
-                    </div>
+<div class="p3-media-card">
+<button aria-label="Enlarge Refined prototype stage" class="zoom" type="button"><img alt="Refined prototype stage" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_refined-prototype.jpg"/></button>
 
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker">1</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Stage 1</span>
-                                <h3>Problem Framing</h3>
-                                <p>
+</div>
+</div>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-marker">1</div>
+<div class="timeline-content">
+<span class="timeline-date">Stage 1</span>
+<h3>Problem Framing</h3>
+<p>
                                     Defined the client-centered goal: support interaction with a dog while reducing hand strain and improving independence.
                                 </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">2</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Stage 2</span>
-                                <h3>Concept Selection</h3>
-                                <p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">2</div>
+<div class="timeline-content">
+<span class="timeline-date">Stage 2</span>
+<h3>Concept Selection</h3>
+<p>
                                     Used decision-matrix comparison across concepts (button dispenser, secure pouch, motion-activated dispenser, launcher,
                                     and arm-attached thrower). Motion-activated dispensing was selected as the best balance of usability and feasibility.
                                 </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">3</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Stage 3</span>
-                                <h3>Build and Integration</h3>
-                                <p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">3</div>
+<div class="timeline-content">
+<span class="timeline-date">Stage 3</span>
+<h3>Build and Integration</h3>
+<p>
                                     Built and integrated the Archimedes screw mechanism, gear train, Arduino control logic, ultrasonic trigger, and motor driver.
                                 </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">4</div>
-                            <div class="timeline-content">
-                                <span class="timeline-date">Stage 4</span>
-                                <h3>Testing and Iteration</h3>
-                                <p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">4</div>
+<div class="timeline-content">
+<span class="timeline-date">Stage 4</span>
+<h3>Testing and Iteration</h3>
+<p>
                                     Iterated based on torque, jamming, and reliability observations; improved structural robustness and trigger consistency.
                                 </p>
-                            </div>
-                        </div>
-                    </div>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Prototype Iterations</h3>
+<div class="gallery-grid">
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Prototype iteration - internal architecture" class="zoom" type="button"><img alt="Prototype iteration - internal architecture" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype2.jpeg"/></button>
 
-                    <div class="content-section" style="margin-top: 3rem; margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Prototype Iterations</h3>
-                        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype2.jpeg" alt="Prototype iteration - internal architecture" class="p3-media-img p3-media-small" style="width: 100%; height: 220px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <h4 style="margin: 0 0 0.35rem 0;">Iteration Focus: Internal Architecture</h4>
-                                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Refined electronics and mechanism packaging for better access and stability.</p>
-                                </div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype3.jpeg" alt="Prototype iteration - output pathway" class="p3-media-img p3-media-small" style="width: 100%; height: 220px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <h4 style="margin: 0 0 0.35rem 0;">Iteration Focus: Output Pathway</h4>
-                                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Adjusted dispensing path and geometry to reduce jams and improve consistency.</p>
-                                </div>
-                            </div>
-                            <div class="gallery-item p3-media-card" style="background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                                <img src="media/p3/p3_prototype1.jpeg" alt="Final prototype iteration" class="p3-media-img p3-media-small" style="width: 100%; height: 220px; object-fit: cover;">
-                                <div class="zoom-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M11 8v6M8 11h6"></path></svg></div>
-                                <div style="padding: 1rem;">
-                                    <h4 style="margin: 0 0 0.35rem 0;">Final Integrated Prototype</h4>
-                                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Final assembly balancing portability, trigger behavior, and controlled output.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<div>
+<h4>Iteration Focus: Internal Architecture</h4>
+<p>Refined electronics and mechanism packaging for better access and stability.</p>
+</div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Prototype iteration - output pathway" class="zoom" type="button"><img alt="Prototype iteration - output pathway" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype3.jpeg"/></button>
 
-                    <div class="content-section" style="margin-top: 0; margin-bottom: 3rem;">
-                        <h3 class="content-title" style="font-size: 1.35rem;">Design Evidence</h3>
-                        <div class="accordion">
-                            <div class="accordion-item active">
-                                <button class="accordion-header">
-                                    <span>Objectives, Constraints, and Metrics</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <ul class="contribution-list">
-                                        <li><strong>Size:</strong> kept within wheelchair-side constraints (target length under 40.6 cm).</li>
-                                        <li><strong>Weight:</strong> 386 g total (target under 1 kg).</li>
-                                        <li><strong>Output consistency:</strong> approximately 3-4 treats per trigger.</li>
-                                        <li><strong>Intuitiveness:</strong> peer trial average of 8.6/10.</li>
-                                        <li><strong>Durability:</strong> stress-tested under transport/bump conditions.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <button class="accordion-header">
-                                    <span>Decision Matrix Summary</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <p>
+<div>
+<h4>Iteration Focus: Output Pathway</h4>
+<p>Adjusted dispensing path and geometry to reduce jams and improve consistency.</p>
+</div>
+</div>
+<div class="gallery-item p3-media-card">
+<button aria-label="Enlarge Final prototype iteration" class="zoom" type="button"><img alt="Final prototype iteration" class="p3-media-img p3-media-small" loading="lazy" src="media/p3/p3_prototype1.jpeg"/></button>
+
+<div>
+<h4>Final Integrated Prototype</h4>
+<p>Final assembly balancing portability, trigger behavior, and controlled output.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="content-section">
+<h3 class="content-title">Design Evidence</h3>
+<div class="accordion">
+<details class="accordion-item active">
+<summary class="accordion-header">
+<span>Objectives, Constraints, and Metrics</span>
+
+</summary>
+<div class="accordion-content">
+<ul class="contribution-list">
+<li><strong>Size:</strong> kept within wheelchair-side constraints (target length under 40.6 cm).</li>
+<li><strong>Weight:</strong> 386 g total (target under 1 kg).</li>
+<li><strong>Output consistency:</strong> approximately 3-4 treats per trigger.</li>
+<li><strong>Intuitiveness:</strong> peer trial average of 8.6/10.</li>
+<li><strong>Durability:</strong> stress-tested under transport/bump conditions.</li>
+</ul>
+</div>
+</details>
+<details class="accordion-item">
+<summary class="accordion-header">
+<span>Decision Matrix Summary</span>
+
+</summary>
+<div class="accordion-content">
+<p>
                                         Five candidate concepts were compared using weighted criteria. The motion-activated dispenser
                                         scored highest overall and was selected because it best balanced accessibility, portability, and feasibility.
                                     </p>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <button class="accordion-header">
-                                    <span>Key Iteration Changes</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <ul class="contribution-list">
-                                        <li>Introduced compound gearing to improve available torque.</li>
-                                        <li>Adjusted dispensing burst behavior in control code for better consistency.</li>
-                                        <li>Refined structure and pathway geometry to reduce jamming.</li>
-                                        <li>Improved assembly robustness based on physical stress test feedback.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <button class="accordion-header">
-                                    <span>Project Documents</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                                </button>
-                                <div class="accordion-content">
-                                    <p style="margin: 0; color: var(--text-secondary);">
+</div>
+</details>
+<details class="accordion-item">
+<summary class="accordion-header">
+<span>Key Iteration Changes</span>
+
+</summary>
+<div class="accordion-content">
+<ul class="contribution-list">
+<li>Introduced compound gearing to improve available torque.</li>
+<li>Adjusted dispensing burst behavior in control code for better consistency.</li>
+<li>Refined structure and pathway geometry to reduce jamming.</li>
+<li>Improved assembly robustness based on physical stress test feedback.</li>
+</ul>
+</div>
+</details>
+<details class="accordion-item">
+<summary class="accordion-header">
+<span>Project Documents</span>
+
+</summary>
+<div class="accordion-content">
+<p>
                                         Final report and presentation links are available at the top of the Project Narrative tab.
                                     </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+</div>
+</details>
+</div>
+</div>
+</div><div class="chapter" id="part-4"><h2>Reflection</h2>
 
-                </div>
-            </div>
+<p class="section-subtitle">Three-stage model: What? So What? Now What?</p>
+<p>
+                        Name: Shayan Siddiqui  •  MacID: <span>Siddm47</span>
+</p>
+<div class="reflection-content">
+<blockquote class="reflection-quote">
+                            "Early testing turned our design assumptions into evidence we could trust."
+                        </blockquote>
+<div class="reflection-block">
+<h3> What?</h3>
+<p>
+                                During Project 3 in our design studio, my biggest “wait, we need to rethink this” moment happened when we first tested our Arduino prototype using an ultrasonic sensor and a DC motor, and it kept triggering at the wrong time. I expected one clear distance reading and one motor activation, but during testing the distance values jumped around, so the motor would start, stop, or activate twice even when nothing changed. We were testing feasibility, basically whether the idea could work reliably in real use, and this test showed our first logic was not reliable. The turning point was watching the serial monitor flicker and hearing the motor buzz on and off, because it made it obvious that noise was causing false triggers. We decided we needed a better trigger threshold and an “armed” reset rule so the system would only trigger once and then wait until the hand moved away. After changing the code to trigger when the distance crosses a set point and lock until it crosses a reset point, the behavior became predictable instead of random. This challenged my assumption that a design that works “on paper” will behave the same in real life, and it pushed us to rely on test evidence instead of guessing.
+                            </p>
+</div>
+<div class="reflection-block">
+<h3> So What?</h3>
+<p>
+                                This incident taught me that early testing matters because it exposes real problems before you invest more time building the full system. I had a misconception that “correct code” automatically means reliable behavior, but real sensor data is messy and design decisions have to account for noise and timing. It also improved my decision-making because we stopped choosing fixes based on what sounded right and started choosing fixes based on what we observed and measured. The outcome of testing early was that we caught the reliability issue when it was still quick to fix, and we avoided building the rest of the design on top of a weak trigger system. If we waited to test until later, the same problem would have shown up under deadline pressure and the redesign would have taken longer.
+                            </p>
+</div>
+<div class="reflection-block">
+<h3> Now What?</h3>
+<p>
+                                I learned that testing needs to be planned early, not saved for the end, because real-world data will always reveal failure points that sketches and ideal code will not. This matters to me as an engineer because reliability affects safety, performance, and user trust, so my decisions need to be evidence-based. Next time, I will test a simple version early, run repeated trials (for example 10 tests per condition), and write clear pass criteria like “one trigger per approach and zero false triggers” before I lock in thresholds or mechanisms.
+                            </p>
+</div>
+</div>
+</div><div class="chapter" id="part-5"><h2>Skills</h2>
 
-            <!-- ==================== SKILLS TAB ==================== -->
-            <div id="skills" class="tab-content">
-                <div class="content-section">
-                    <h2 class="content-title">Skills Developed</h2>
-                    <p class="section-subtitle">Technical and professional skills strengthened through Project 3</p>
+<p class="section-subtitle">Technical and professional skills strengthened through Project 3</p>
+<div class="skills-category">
+<h3 class="skills-heading">Technical Skills</h3>
+<div class="skills-list">
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Embedded Prototyping (Arduino + Sensors + Motor Driver)</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-                    <div class="skills-category">
-                        <h3 class="skills-heading"><span class="skills-icon">🛠️</span>Technical Skills</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Embedded Prototyping (Arduino + Sensors + Motor Driver)</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
-                                <p class="skill-desc">Integrated ultrasonic sensing, trigger logic, and motor actuation for repeatable prototype behavior.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Mechanical Design Iteration (Screw + Gear Transmission)</span>
-                                    <span class="skill-level improved">Improved</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
-                                <p class="skill-desc">Applied iterative changes to torque transfer and output consistency using compound gearing and mechanism adjustments.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Testing with Quantitative Criteria</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
-                                <p class="skill-desc">Evaluated size, weight, output consistency, portability, and usability against explicit design constraints.</p>
-                            </div>
-                        </div>
-                    </div>
+<p class="skill-desc">Integrated ultrasonic sensing, trigger logic, and motor actuation for repeatable prototype behavior.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Mechanical Design Iteration (Screw + Gear Transmission)</span>
+<span class="skill-level improved">Improved</span>
+</div>
 
-                    <div class="skills-category" style="margin-bottom: 0;">
-                        <h3 class="skills-heading"><span class="skills-icon">🤝</span>Professional Skills</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Client-Centered Design Thinking</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
-                                <p class="skill-desc">Mapped design decisions directly to client dexterity, comfort, and independence requirements.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Team Communication and Decision-Making</span>
-                                    <span class="skill-level improved">Improved</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 83%;"></div></div>
-                                <p class="skill-desc">Contributed to concept selection, iteration trade-offs, and presentation/report alignment across the team.</p>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">Technical Documentation</span>
-                                    <span class="skill-level strong">Strong</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" style="width: 86%;"></div></div>
-                                <p class="skill-desc">Translated design intent, testing outcomes, and prototype decisions into clear portfolio/report language.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<p class="skill-desc">Applied iterative changes to torque transfer and output consistency using compound gearing and mechanism adjustments.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Testing with Quantitative Criteria</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-        </div>
-    </main>
+<p class="skill-desc">Evaluated size, weight, output consistency, portability, and usability against explicit design constraints.</p>
+</div>
+</div>
+</div>
+<div class="skills-category">
+<h3 class="skills-heading">Professional Skills</h3>
+<div class="skills-list">
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Client-Centered Design Thinking</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-text">
-                    Designed & Built by <span class="highlight">Shayan Siddiqui</span>
-                </p>
-                <p class="footer-subtext">© 2026 • McMaster University</p>
-            </div>
-        </div>
-    </footer>
+<p class="skill-desc">Mapped design decisions directly to client dexterity, comfort, and independence requirements.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Team Communication and Decision-Making</span>
+<span class="skill-level improved">Improved</span>
+</div>
 
-    <div id="p3-lightbox" class="p3-lightbox" onclick="closeP3Lightbox(event)">
-        <button class="p3-lightbox-close" onclick="closeP3Lightbox(event)" aria-label="Close image">×</button>
-        <div class="p3-lightbox-content" onclick="event.stopPropagation()">
-            <img id="p3-lightbox-image" src="" alt="">
-            <p id="p3-lightbox-caption" class="p3-lightbox-caption"></p>
-        </div>
-    </div>
+<p class="skill-desc">Contributed to concept selection, iteration trade-offs, and presentation/report alignment across the team.</p>
+</div>
+<div class="skill-item">
+<div class="skill-header">
+<span class="skill-name">Technical Documentation</span>
+<span class="skill-level strong">Strong</span>
+</div>
 
-    <script src="script.js"></script>
-    <script>
-        function openP3Lightbox(imageSrc, caption) {
-            const lightbox = document.getElementById('p3-lightbox');
-            const image = document.getElementById('p3-lightbox-image');
-            const cap = document.getElementById('p3-lightbox-caption');
-            image.src = imageSrc;
-            cap.textContent = caption || '';
-            lightbox.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeP3Lightbox(event) {
-            if (!event || event.target.id === 'p3-lightbox' || event.target.closest('.p3-lightbox-close')) {
-                const lightbox = document.getElementById('p3-lightbox');
-                lightbox.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        }
-
-        document.querySelectorAll('.p3-media-small').forEach((img) => {
-            img.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const caption = img.alt || '';
-                openP3Lightbox(img.src, caption);
-            });
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                const lightbox = document.getElementById('p3-lightbox');
-                if (lightbox && lightbox.style.display === 'flex') {
-                    closeP3Lightbox({ target: lightbox });
-                }
-            }
-        });
-    </script>
-</body>
-</html>
-
+<p class="skill-desc">Translated design intent, testing outcomes, and prototype decisions into clear portfolio/report language.</p>
+</div>
+</div>
+</div>
+</div></div></div>
+<a href="project2.html" class="nextcase"><span>Next project</span>Microplastic filtration ↗</a><footer><a href="#top" class="logo">Shayan Siddiqui</a><a href="#top">Back to top ↑</a></footer>
+<dialog><button class="close">Close ×</button><img alt=""><div><button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button></div></dialog>
+<script src="stories.js"></script></body></html>
